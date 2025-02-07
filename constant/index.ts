@@ -683,3 +683,29 @@ export const countries = [
   { name: "Cambodia", flag: "https://flagcdn.com/w320/kh.png" },
   { name: "Iraq", flag: "https://flagcdn.com/w320/iq.png" },
 ];
+export const brands = [
+  "Apple",
+  "Samsung",
+  "Google",
+  "Microsoft",
+  "Dell",
+  "LG",
+  "Sony",
+  "Xiaomi",
+  "Huawei",
+  "Asus",
+];
+export const categories = [
+  "Electronics Devices",
+  "Computer & Laptop",
+  "Computer Accessories",
+  "SmartPhone",
+  "Headphone",
+  "Mobile Accessories",
+  "Gaming Console",
+  "Camera & Photo",
+  "TV & Home Appliances",
+  "Watches & Accessories",
+  "GPS & Navigation",
+  "Wearable Technology",
+];

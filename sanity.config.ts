@@ -14,6 +14,7 @@ import { schema } from "./sanity/schemaTypes";
 import { structure } from "./sanity/structure";
 import { computeRatingsPlugin } from "./sanity/documentActions/computeRatingsPlugin";
 import { deskTool } from "sanity/desk";
+import { markdownSchema } from "sanity-plugin-markdown";
 
 export default defineConfig({
   basePath: "/studio",
@@ -28,5 +29,6 @@ export default defineConfig({
     visionTool({ defaultApiVersion: apiVersion }),
     deskTool(),
     computeRatingsPlugin(),
+    markdownSchema(),
   ],
 });

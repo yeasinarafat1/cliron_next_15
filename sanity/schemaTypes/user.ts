@@ -5,6 +5,7 @@ export const user = defineType({
   name: "user",
   title: "User",
   type: "document",
+  //@ts-ignore
   icon: UserIcon,
   fields: [
     defineField({

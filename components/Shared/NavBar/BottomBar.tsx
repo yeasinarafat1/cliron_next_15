@@ -8,12 +8,24 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 import { bottomNavBarItems } from "@/constant";
+import Image from "next/image";
 const BottomBar = () => {
   const pathname = usePathname();
   return (
     <>
       <div className="w-full flex justify-center items-center flex-wrap gap-3  md:gap-5 my-2  pb-3">
-        <CatagoryTabs />
+        <Link
+          href={"/products/shop"}
+          className="bg-secondary px-3 py-2 rounded-md text-white flex-center gap-2"
+        >
+          All Products{" "}
+          <Image
+            src={"/asset/icons/CaretDown.svg"}
+            alt="arrow down "
+            width={16}
+            height={16}
+          />
+        </Link>
         {bottomNavBarItems.map((item) => {
           return (
             <Link

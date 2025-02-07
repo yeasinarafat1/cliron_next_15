@@ -66,3 +66,50 @@ export const GET_PROFILE_PIC_URL_BY_EMAIL = defineQuery(`
     image
   }
 `);
+export const GET_PRODUCT_DETAILS_BY_ID = defineQuery(`
+*[_type == "product" && _id == $id][0] {
+  _createdAt,
+  _id,
+  _rev,
+  _type,
+  _updatedAt,
+  brand,
+  category->{
+    _id,
+    title
+  },
+  description,
+  images[]{
+    _key,
+    "imageUrl": asset->url
+  },
+  isFeatured,
+  price,
+  ratings[]{
+    _key,
+    rating,
+    "reviewer": reviewerId->name
+  },
+  salePrice,
+  slug,
+  specifications,
+  stockQuantity,
+  subtitle,
+  tags,
+  title
+}
+`);
+export const GET_ALL_PRODUCT = defineQuery(`
+  *[_type == "product"]{
+    _id,
+    title,
+    slug,
+     images[]{
+    _key,
+    "imageUrl": asset->url
+  },
+    salePrice,
+    price,
+    ratings,
+  }
+  `);

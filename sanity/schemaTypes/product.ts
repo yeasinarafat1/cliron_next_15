@@ -5,11 +5,18 @@ export const Product = defineType({
   name: "product",
   title: "Product",
   type: "document",
+  //@ts-ignore
   icon: Star,
   fields: [
     defineField({
-      name: "name",
-      title: "Product Name",
+      name: "title",
+      title: "Product Title",
+      type: "string",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "subtitle",
+      title: "Product Subtitle",
       type: "string",
       validation: (Rule) => Rule.required(),
     }),
@@ -21,28 +28,39 @@ export const Product = defineType({
         source: "name",
         maxLength: 96,
       },
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: "image",
-      title: "Product Image",
-      type: "image",
-      options: {
-        hotspot: true,
-      },
-      fields: [
+      name: "images", // Changed from "image" to "images"
+      title: "Product Images", // Updated title to reflect multiple images
+      type: "array", // Changed type to array
+      of: [
         {
-          name: "alt",
-          type: "string",
-          title: "Alternative Text",
+          // Specify the array items
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+          fields: [
+            {
+              name: "alt",
+              type: "string",
+              title: "Alternative Text",
+            },
+          ],
         },
       ],
+      validation: (Rule) => Rule.min(1).max(10), // Optional: Add validation for min/max images
     }),
     defineField({
       name: "description",
       title: "Description",
       type: "text",
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "specifications",
+      title: "Specifications",
+      type: "markdown",
     }),
     defineField({
       name: "price",
@@ -78,24 +96,8 @@ export const Product = defineType({
           ],
         },
       ],
-      options: {
-        updateParent: true,
-      },
     }),
-    defineField({
-      name: "averageRating",
-      title: "Average Rating",
-      type: "number",
-      readOnly: true,
-      initialValue: 0,
-    }),
-    defineField({
-      name: "numberOfReviews",
-      title: "Number of Reviews",
-      type: "number",
-      readOnly: true,
-      initialValue: 0,
-    }),
+
     defineField({
       name: "isFeatured",
       title: "Featured Product",
@@ -129,23 +131,17 @@ export const Product = defineType({
       type: "number",
       description: "Rank of the product in best sellers list (if applicable)",
     }),
+    defineField({
+      name: "brand",
+      title: "Brand",
+      type: "string",
+      description: "Name of the brand associated with the product",
+    }),
   ],
   preview: {
     select: {
-      title: "name",
+      title: "title",
       ratings: "ratings",
     },
-    prepare(selection) {
-      const { title, ratings } = selection;
-      const len = ratings?.length ?? 0;
-      const sum =
-        ratings?.reduce((acc, { rating }) => acc + (rating ?? 0), 0) ?? 0;
-      const avg = len > 0 ? (sum / len).toFixed(1) : "N/A";
-      return {
-        title: title,
-        subtitle: `Average Rating: ${avg} (${len} reviews)`,
-      };
-    },
   },
-  hooks: productHooks,
 });

@@ -74,9 +74,10 @@ export type Product = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  name?: string;
+  title?: string;
+  subtitle?: string;
   slug?: Slug;
-  image?: {
+  images?: Array<{
     asset?: {
       _ref: string;
       _type: "reference";
@@ -87,8 +88,10 @@ export type Product = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
-  };
+    _key: string;
+  }>;
   description?: string;
+  specifications?: string;
   price?: number;
   category?: {
     _ref: string;
@@ -106,13 +109,12 @@ export type Product = {
     };
     _key: string;
   }>;
-  averageRating?: number;
-  numberOfReviews?: number;
   isFeatured?: boolean;
   stockQuantity?: number;
   tags?: Array<string>;
   salePrice?: number;
   bestSellerRank?: number;
+  brand?: string;
 };
 
 export type Category = {
@@ -267,5 +269,7 @@ export type User = {
   country?: string;
 };
 
-export type AllSanitySchemaTypes = SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityFileAsset | Geopoint | Product | Category | SanityImageCrop | SanityImageHotspot | SanityImageAsset | SanityAssetSourceData | SanityImageMetadata | Card | Address | Slug | User;
+export type Markdown = string;
+
+export type AllSanitySchemaTypes = SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityFileAsset | Geopoint | Product | Category | SanityImageCrop | SanityImageHotspot | SanityImageAsset | SanityAssetSourceData | SanityImageMetadata | Card | Address | Slug | User | Markdown;
 export declare const internalGroqTypeReferenceTo: unique symbol;
